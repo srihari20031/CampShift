@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
+/* ───────── Design tokens (CSS variables) ───────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0b0b0e;
+  --surface: #14141a;
+  --surface-2: #1c1c24;
+  --line: #26262f;
+  --text: #f4f3ef;
+  --muted: #9a99a6;
+
+  /* Developer accents */
+  --sri: #c6ff3d; /* electric lime */
+  --harish: #ff5a3c; /* hot coral */
+  --on-sri: #0b0b0e;
+  --on-harish: #0b0b0e;
+  --together: linear-gradient(115deg, var(--sri), #f4f3ef 50%, var(--harish));
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --space: 8px;
+}
+
+[data-theme="light"] {
+  --ink: #f6f4ee;
+  --surface: #ffffff;
+  --surface-2: #ecebe4;
+  --line: #d9d7cd;
+  --text: #0b0b0e;
+  --muted: #5d5c68;
+  --sri: #5f8a00; /* darkened lime for AA contrast on paper */
+  --harish: #d63a1d;
+  --on-sri: #ffffff;
+  --on-harish: #ffffff;
+}
+
+/* Accent swap: the delight toggle exchanges the two accents */
+[data-swap="true"] {
+  --sri: #ff5a3c;
+  --harish: #c6ff3d;
+  --together: linear-gradient(115deg, #ff5a3c, #f4f3ef 50%, #c6ff3d);
+}
+[data-theme="light"][data-swap="true"] {
+  --sri: #d63a1d;
+  --harish: #5f8a00;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-sri: var(--sri);
+  --color-harish: var(--harish);
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+  --spacing: 8px;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ───────── Fluid type scale ───────── */
+.t-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 11vw, 11rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.t-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.t-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+.t-body {
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.6;
+}
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ───────── Base ───────── */
+html {
+  background: var(--ink);
+  color-scheme: dark light;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
+}
+::selection {
+  background: var(--sri);
+  color: var(--on-sri);
+}
+:focus-visible {
+  outline: 2px solid var(--sri);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -6%, 0) scale(1.15); }
 }
