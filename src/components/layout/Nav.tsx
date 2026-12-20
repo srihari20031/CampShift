@@ -27,11 +27,11 @@ export default function Nav() {
       className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/70 backdrop-blur-xl"
     >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-6 md:px-12">
-        <Link href="/" className="font-display text-lg font-semibold tracking-tight">
+        <Link href="/" className="shrink-0 font-display text-lg font-semibold tracking-tight">
           Camp<span style={{ color: "var(--sri)" }}>Shift</span>
           <span style={{ color: "var(--harish)" }}>.</span>
         </Link>
-        <nav aria-label="Primary" className="hidden gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden gap-6 whitespace-nowrap xl:flex">
           {nav.map((n) => (
             <Link
               key={n.href}

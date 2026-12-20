@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CampShift: portfolio + studio site
 
-## Getting Started
+Next.js (App Router) · TypeScript · Tailwind v4 · Framer Motion · Lenis
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+npm install
+npm run dev      # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Add a project
+Add one object to `src/content/projects.ts`. For `owner: "both"` also fill `contributions`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Change copy
+Everything lives in `src/content/site.ts`. Search the repo for `TODO:` to find placeholders.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Change colours
+CSS variables at the top of `src/app/globals.css` (`--sri`, `--harish`, `--together`, light-mode overrides).
 
-## Learn More
+## Contact form
+Set `RESEND_API_KEY` (and optionally `RESEND_FROM`, `CONTACT_TO`) in `.env.local`. Without a key, inquiries are only logged to the server console.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
+Push to GitHub, import in Vercel, add the env vars.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Assets still needed
+- Photos of both of you (`public/team/sri.jpg`, `harish.jpg`)
+- Real roles, skills and bios; real projects with screenshots (`public/projects/<slug>/`)
+- Real domain, email, calendar link, social links, testimonials, metrics
+- Not yet built: custom cursor, preloader, page transitions, R3F shader hero, OG images, sitemap, JSON-LD, analytics

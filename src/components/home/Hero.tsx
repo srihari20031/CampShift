@@ -45,7 +45,7 @@ export default function Hero() {
         <p className="t-label mb-8 text-muted">{site.name} / Studio / Est. 2025</p>
         <h1 className="t-hero" aria-label="Two developers. One studio.">
           {words.map((w, i) => (
-            <span key={i} className="mr-[0.25em] inline-block overflow-hidden align-bottom">
+            <span key={i} className="mr-[0.25em] -mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-bottom">
               <motion.span
                 aria-hidden
                 className="inline-block"
