@@ -21,14 +21,14 @@ export default function WorkTracks() {
     <section className="mx-auto max-w-[1440px] space-y-32 px-6 py-32 md:px-12">
       <Reveal>
         <Head label="Track 01" title="Sri Hari's Projects" intro={developers.sri.bio} color="var(--sri)" />
-        <div className="grid gap-4 md:grid-cols-3">
-          {byOwner("sri").map((p) => <ProjectCard key={p.slug} p={p} />)}
+        <div className="grid gap-4 md:grid-cols-5">
+          {byOwner("sri").map((p, i) => <ProjectCard key={p.slug} p={p} big={i === 0} className={i === 0 ? "md:col-span-3 md:row-span-2" : "md:col-span-2"} />)}
         </div>
       </Reveal>
       <Reveal>
         <Head label="Track 02" title="Harish's Projects" intro={developers.harish.bio} color="var(--harish)" />
-        <div className="grid gap-4 md:grid-cols-3">
-          {byOwner("harish").map((p) => <ProjectCard key={p.slug} p={p} />)}
+        <div className="grid gap-4 md:grid-cols-5">
+          {byOwner("harish").map((p, i) => <ProjectCard key={p.slug} p={p} big={i === 0} className={i === 0 ? "md:col-span-3 md:row-span-2 md:order-2" : "md:col-span-2 md:order-1"} />)}
         </div>
       </Reveal>
       <Reveal>

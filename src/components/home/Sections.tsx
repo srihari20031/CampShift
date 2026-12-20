@@ -82,7 +82,7 @@ export function Testimonials() {
         <h2 className="t-h2 mt-4">What clients say.</h2>
       </div>
       <div ref={ref} className="mt-14 overflow-hidden px-6 md:px-12">
-        <motion.div drag="x" dragConstraints={ref} className="flex w-max cursor-grab gap-4 active:cursor-grabbing">
+        <motion.div data-cursor="Drag" drag="x" dragConstraints={ref} className="flex w-max cursor-grab gap-4 active:cursor-grabbing">
           {testimonials.map((t, i) => (
             <figure key={i} className="w-[80vw] select-none rounded-3xl border border-line bg-surface p-10 md:w-[34rem]">
               <blockquote className="t-h3">&ldquo;{t.quote}&rdquo;</blockquote>

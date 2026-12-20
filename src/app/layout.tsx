@@ -5,6 +5,8 @@ import { site } from "@/content/site";
 import LenisProvider from "@/components/providers/LenisProvider";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import Nav from "@/components/layout/Nav";
+import Cursor from "@/components/ui/Cursor";
+import Preloader from "@/components/ui/Preloader";
 import Footer from "@/components/layout/Footer";
 
 const display = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
@@ -27,7 +29,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                { "@type": "Organization", name: site.name, url: site.url, email: site.email },
+                { "@type": "Person", name: "Sri Hari Narayan V", worksFor: { "@type": "Organization", name: site.name } },
+                { "@type": "Person", name: "Harish Suriya S", worksFor: { "@type": "Organization", name: site.name } },
+              ],
+            }),
+          }}
+        />
         <LenisProvider>
+          <Preloader />
+          <Cursor />
           <ScrollProgress />
           <Nav />
           {children}

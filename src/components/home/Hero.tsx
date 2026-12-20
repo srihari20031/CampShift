@@ -31,18 +31,24 @@ export default function Hero() {
       {/* CSS gradient mesh: GPU-friendly, reacts to the mouse, works on low-power devices */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <motion.div
-          className="absolute -left-1/4 top-0 h-[70vmax] w-[70vmax] rounded-full opacity-40 blur-[120px]"
+          className="absolute -left-1/4 top-0 h-[70vmax] w-[70vmax] rounded-full opacity-60 blur-[100px]"
           style={{ background: "var(--sri)", x: x1, y: y1, animation: "drift 14s ease-in-out infinite" }}
         />
         <motion.div
-          className="absolute -right-1/4 bottom-0 h-[60vmax] w-[60vmax] rounded-full opacity-35 blur-[120px]"
+          className="absolute -right-1/4 bottom-0 h-[60vmax] w-[60vmax] rounded-full opacity-55 blur-[100px]"
           style={{ background: "var(--harish)", x: x2, y: y2, animation: "drift 18s ease-in-out infinite reverse" }}
         />
-        <div className="absolute inset-0 bg-ink/55" />
+        <div className="absolute inset-0 bg-ink/40" />
       </div>
 
       <div className="mx-auto w-full max-w-[1440px]">
-        <p className="t-label mb-8 text-muted">{site.name} / Studio / Est. 2025</p>
+        <div className="mb-8 flex flex-wrap items-center gap-3">
+          <span className="t-label inline-flex items-center gap-2 rounded-full border border-line bg-ink/50 px-4 py-2 backdrop-blur">
+            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" style={{ background: "var(--sri)" }} /><span className="relative h-2 w-2 rounded-full" style={{ background: "var(--sri)" }} /></span>
+            Booking projects for 2026
+          </span>
+          <span className="t-label text-muted">{site.name} / Studio / Est. 2025</span>
+        </div>
         <h1 className="t-hero" aria-label="Two developers. One studio.">
           {words.map((w, i) => (
             <span key={i} className="mr-[0.25em] -mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-bottom">
