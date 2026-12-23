@@ -7,38 +7,19 @@ import { process, results, services, site, stack, testimonials } from "@/content
 import CountUp from "@/components/ui/CountUp";
 
 export function Services() {
-  const [open, setOpen] = useState(0);
   return (
-    <section className="mx-auto max-w-[1440px] px-6 py-28 md:px-12">
-      <h2 className="t-h2">What we <em className="font-serif font-normal" style={{ color: "var(--harish)" }}>actually</em> do</h2>
-      <ul className="mt-12 border-t border-line">
-        {services.map((s, i) => {
-          const on = open === i;
-          return (
-            <li key={s.title} className="border-b border-line">
-              <button
-                onMouseEnter={() => setOpen(i)}
-                onFocus={() => setOpen(i)}
-                onClick={() => setOpen(i)}
-                aria-expanded={on}
-                className="relative block w-full overflow-hidden px-2 py-7 text-left md:px-6"
-              >
-                <span aria-hidden className="absolute inset-0 origin-bottom transition-transform duration-500" style={{ background: i % 2 ? "var(--harish)" : "var(--sri)", transform: on ? "scaleY(1)" : "scaleY(0)" }} />
-                <span className="relative flex items-center gap-6" style={{ color: on ? "var(--on-sri)" : undefined }}>
-                  <span className="t-label">0{i + 1}</span>
-                  <span className="flex-1">
-                    <span className="block font-display text-3xl font-semibold uppercase tracking-tight md:text-6xl">{s.title}</span>
-                    <span className="grid transition-all duration-500" style={{ gridTemplateRows: on ? "1fr" : "0fr" }}>
-                      <span className="overflow-hidden"><span className="t-body mt-3 block max-w-lg">{s.text}</span></span>
-                    </span>
-                  </span>
-                  <span aria-hidden className="text-3xl transition-transform duration-500" style={{ transform: on ? "rotate(45deg)" : "none" }}>↗</span>
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+    <section className="mx-auto max-w-6xl px-6 py-24">
+      <p className="t-label text-muted">Services</p>
+      <h2 className="t-h2 mt-3">What we do</h2>
+      <div className="mt-12 grid border-l border-t border-line md:grid-cols-2">
+        {services.map((s, i) => (
+          <div key={s.title} className="border-b border-r border-line p-8 transition-colors hover:bg-surface">
+            <span className="t-label text-muted">0{i + 1}</span>
+            <h3 className="t-h3 mt-8">{s.title}</h3>
+            <p className="t-body mt-2 max-w-sm text-muted">{s.text}</p>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -56,8 +37,8 @@ export function Process() {
         </div>
         <motion.div style={{ x }} className="mt-14 flex gap-6 pl-6 md:pl-12">
           {process.map((p) => (
-            <div key={p.step} className="w-[78vw] shrink-0 rounded-3xl border border-line bg-surface p-10 md:w-[42vw]">
-              <p className="font-display text-7xl" style={{ color: "var(--sri)" }}>{p.step}</p>
+            <div key={p.step} className="w-[78vw] shrink-0 rounded-2xl border border-line bg-surface p-10 md:w-[42vw]">
+              <p className="font-display text-4xl" style={{ color: "var(--sri)" }}>{p.step}</p>
               <h3 className="t-h3 mt-10">{p.title}</h3>
               <p className="t-body mt-3 text-muted">{p.text}</p>
             </div>
@@ -94,9 +75,9 @@ export function Testimonials() {
         <h2 className="t-h2 mt-4">What clients say.</h2>
       </div>
       <div ref={ref} className="mt-14 overflow-hidden px-6 md:px-12">
-        <motion.div data-cursor="Drag" drag="x" dragConstraints={ref} className="flex w-max cursor-grab gap-4 active:cursor-grabbing">
+        <motion.div drag="x" dragConstraints={ref} className="flex w-max cursor-grab gap-4 active:cursor-grabbing">
           {testimonials.map((t, i) => (
-            <figure key={i} className="w-[80vw] select-none rounded-3xl border border-line bg-surface p-10 md:w-[34rem]">
+            <figure key={i} className="w-[80vw] select-none rounded-2xl border border-line bg-surface p-10 md:w-[34rem]">
               <blockquote className="t-h3">&ldquo;{t.quote}&rdquo;</blockquote>
               <figcaption className="t-label mt-8 text-muted">{t.who}</figcaption>
             </figure>
@@ -135,33 +116,22 @@ export function StackGrid() {
 
 export function CtaBand() {
   const [copied, setCopied] = useState(false);
-  const [m, setM] = useState({ x: 0, y: 0 });
   return (
-    <section className="mx-auto max-w-[1440px] px-6 py-24 md:px-12">
-      <div className="rounded-[2rem] p-10 text-[color:var(--on-sri)] md:p-20" style={{ background: "var(--together)" }}>
-        <h2 className="t-hero max-w-5xl">Have something worth building?</h2>
-        <div className="mt-12 flex flex-wrap items-center gap-4">
-          <Link
-            href="/contact"
-            onMouseMove={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              setM({ x: (e.clientX - r.left - r.width / 2) * 0.25, y: (e.clientY - r.top - r.height / 2) * 0.25 });
-            }}
-            onMouseLeave={() => setM({ x: 0, y: 0 })}
-            style={{ transform: `translate(${m.x}px, ${m.y}px)` }}
-            className="rounded-full bg-ink px-9 py-5 font-medium text-text transition-transform duration-200 ease-out"
-          >
-            {site.ctaPrimary}
-          </Link>
+    <section className="mx-auto max-w-6xl px-6 py-24">
+      <div className="rounded-2xl border border-line bg-surface p-10 md:p-16">
+        <h2 className="t-h2 max-w-2xl">Have a project in mind?</h2>
+        <p className="t-body mt-4 text-muted">{site.replyPromise}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/contact" className="rounded-lg bg-text px-6 py-3 text-sm font-medium text-ink transition-opacity hover:opacity-85">{site.ctaPrimary}</Link>
           <button
             onClick={async () => {
               await navigator.clipboard.writeText(site.email);
               setCopied(true);
               setTimeout(() => setCopied(false), 1800);
             }}
-            className="rounded-full border border-current px-9 py-5 font-medium"
+            className="rounded-lg border border-line px-6 py-3 text-sm font-medium transition-colors hover:bg-surface-2"
           >
-            {copied ? "Copied ✓" : site.email}
+            {copied ? "Copied ✓" : `Copy ${site.email}`}
           </button>
         </div>
       </div>

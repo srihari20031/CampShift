@@ -13,10 +13,10 @@ const list = [
 export default function DuoCards() {
   const [hover, setHover] = useState<number | null>(null);
   return (
-    <section className="mx-auto max-w-[1440px] px-6 py-32 md:px-12">
+    <section className="mx-auto max-w-6xl px-6 py-32 md:px-12">
       <p className="t-label text-muted">Meet the duo</p>
       <h2 className="t-h2 mt-4 max-w-3xl">Two people. Two crafts. One bar for quality.</h2>
-      <div className="mt-16 flex flex-col gap-4 md:h-[34rem] md:flex-row">
+      <div className="mt-16 flex flex-col gap-4 md:h-[28rem] md:flex-row">
         {list.map(({ d, href, color, on }, i) => (
           <motion.div
             key={d.id}
@@ -24,13 +24,13 @@ export default function DuoCards() {
             onHoverEnd={() => setHover(null)}
             animate={{ flexGrow: hover === i ? 1.6 : 1, opacity: hover !== null && hover !== i ? 0.5 : 1 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex-1 overflow-hidden rounded-3xl border border-line bg-surface"
+            className="relative flex-1 overflow-hidden rounded-2xl border border-line bg-surface"
           >
-            <div aria-hidden className="absolute inset-0 opacity-20" style={{ background: color }} />
+            <div aria-hidden className="absolute inset-0 opacity-[0.06]" style={{ background: color }} />
             <Link href={href} className="relative flex h-full min-h-[24rem] flex-col justify-between p-8">
               <div
                 aria-hidden
-                className="grid h-20 w-20 place-items-center rounded-full font-display text-2xl font-semibold"
+                className="grid h-14 w-14 place-items-center rounded-full font-display text-lg font-semibold"
                 style={{ background: color, color: on }}
               >
                 {d.short[0]}

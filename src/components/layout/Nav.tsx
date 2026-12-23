@@ -75,8 +75,7 @@ export default function Nav() {
           </button>
           <Link
             href="/contact"
-            className="hidden h-9 items-center rounded-full px-4 text-[13px] font-semibold text-[color:var(--on-sri)] sm:flex"
-            style={{ background: "var(--sri)" }}
+            className="hidden h-9 items-center rounded-full px-4 text-[13px] font-semibold bg-text text-ink sm:flex"
           >
             Let&apos;s talk
           </Link>

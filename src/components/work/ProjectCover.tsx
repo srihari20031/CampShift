@@ -1,27 +1,32 @@
 import type { Owner } from "@/content/projects";
 
-// Generated cover art until real screenshots exist: giant outlined initial, grid, orbit rings.
-export default function ProjectCover({ title, owner, slug }: { title: string; owner: Owner; slug: string }) {
+// Stand-in until real screenshots exist: a quiet product-window mock, varied per project.
+export default function ProjectCover({ owner, slug }: { title: string; owner: Owner; slug: string }) {
   const seed = [...slug].reduce((a, c) => a + c.charCodeAt(0), 0);
-  const r1 = 30 + (seed % 25);
-  const cx = 55 + (seed % 30);
-  const bg = owner === "sri" ? "var(--sri)" : owner === "harish" ? "var(--harish)" : "var(--together)";
+  const tint = owner === "harish" ? "var(--harish)" : "var(--sri)";
+  const fill = owner === "both" ? "var(--together)" : tint;
   return (
     <div aria-hidden className="absolute inset-0 overflow-hidden">
-      <div className="absolute inset-0 opacity-25 transition-opacity duration-700 group-hover:opacity-50" style={{ background: bg }} />
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <pattern id={`g-${slug}`} width="8" height="8" patternUnits="userSpaceOnUse">
-            <path d="M8 0H0V8" fill="none" stroke="currentColor" strokeWidth="0.15" />
-          </pattern>
-        </defs>
-        <rect width="100" height="100" fill={`url(#g-${slug})`} className="text-text/20" />
-        <circle cx={cx} cy="40" r={r1} fill="none" stroke="currentColor" strokeWidth="0.3" className="text-text/40 origin-center transition-transform duration-1000 group-hover:scale-110" />
-        <circle cx={cx} cy="40" r={r1 * 0.6} fill="none" stroke="currentColor" strokeWidth="0.3" className="text-text/30" />
-        <text x="96" y="92" textAnchor="end" fontSize="64" fontWeight="700" fill="none" stroke="currentColor" strokeWidth="0.35" className="font-display text-text/50">
-          {title[0]}
-        </text>
-      </svg>
+      <div className="absolute inset-0 opacity-[0.07]" style={{ background: fill }} />
+      <div className="absolute left-[12%] right-[-6%] top-[14%] h-[72%] overflow-hidden rounded-xl border border-line bg-ink transition-transform duration-700 group-hover:-translate-y-1.5">
+        <div className="flex gap-1.5 border-b border-line px-3 py-2.5">
+          {[0, 1, 2].map((i) => <span key={i} className="h-2 w-2 rounded-full bg-line" />)}
+        </div>
+        <div className="flex gap-3 p-3">
+          <div className="w-1/5 space-y-2">
+            {[0, 1, 2, 3].map((i) => <div key={i} className="h-2 rounded bg-surface-2" />)}
+          </div>
+          <div className="flex-1 space-y-3">
+            <div className="h-3 w-1/3 rounded bg-surface-2" />
+            <div className="flex h-20 items-end gap-1.5 rounded-lg border border-line p-2">
+              {Array.from({ length: 14 }, (_, i) => (
+                <div key={i} className="flex-1 rounded-sm opacity-60" style={{ height: `${25 + ((seed * (i + 3)) % 70)}%`, background: tint }} />
+              ))}
+            </div>
+            {[0, 1, 2].map((i) => <div key={i} className="h-2 rounded bg-surface-2" style={{ width: `${90 - ((seed + i * 17) % 35)}%` }} />)}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

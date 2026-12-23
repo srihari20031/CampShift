@@ -35,7 +35,7 @@ export default function ContactForm() {
       </div>
       <label className="block"><span className="t-label text-muted">Message</span><textarea name="message" required rows={6} className={field} /></label>
       {state.error && <p role="alert" className="text-sm" style={{ color: "var(--harish)" }}>{state.error}</p>}
-      <button disabled={pending} className="rounded-full px-8 py-4 font-medium text-[color:var(--on-sri)] disabled:opacity-60" style={{ background: "var(--sri)" }}>
+      <button disabled={pending} className="rounded-full px-8 py-4 font-medium bg-text text-ink disabled:opacity-60">
         {pending ? "Sending…" : "Send message"}
       </button>
     </form>

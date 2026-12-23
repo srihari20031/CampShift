@@ -9,21 +9,18 @@ import ProjectCover from "./ProjectCover";
 
 export default function ProjectCard({ p, big = false, className = "" }: { p: Project; big?: boolean; className?: string }) {
   const ref = useRef<HTMLAnchorElement>(null);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [pos, setPos] = useState({ x: 0, y: 0 });
 
   return (
-    <motion.div layout transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} style={{ perspective: 1000 }} className={className}>
+    <motion.div layout transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className={className}>
       <Link
         ref={ref}
         href={`/work/${p.slug}`}
-        data-cursor="View"
         onMouseMove={(e) => {
           const r = ref.current!.getBoundingClientRect();
-          setTilt({ x: ((e.clientY - r.top) / r.height - 0.5) * -6, y: ((e.clientX - r.left) / r.width - 0.5) * 6 });
+          setPos({ x: e.clientX - r.left, y: e.clientY - r.top });
         }}
-        onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-        className={`group relative block h-full overflow-hidden rounded-3xl border border-line bg-surface transition-transform duration-300 ease-out ${big ? "min-h-[28rem]" : "min-h-[22rem]"}`}
-        style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
+        className={`group relative block h-full overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-muted/50 ${big ? "min-h-[28rem]" : "min-h-[22rem]"}`}
       >
         <ProjectCover title={p.title} owner={p.owner} slug={p.slug} />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-transparent" />
@@ -46,11 +43,15 @@ export default function ProjectCard({ p, big = false, className = "" }: { p: Pro
                 <li key={s} className="t-label rounded-full border border-line bg-ink/40 px-3 py-1 text-muted backdrop-blur">{s}</li>
               ))}
             </ul>
-            <p className="mt-5 translate-y-2 text-sm opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-              Open case study →
-            </p>
           </div>
         </div>
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 hidden rounded-full bg-text px-3.5 py-2 text-xs font-medium text-ink opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 [@media(pointer:fine)]:block"
+          style={{ transform: `translate(${pos.x + 14}px, ${pos.y + 14}px)` }}
+        >
+          View project ↗
+        </span>
       </Link>
     </motion.div>
   );

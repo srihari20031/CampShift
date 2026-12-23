@@ -17,7 +17,7 @@ export default function Preloader() {
     const start = performance.now();
     let raf = 0;
     const tick = (t: number) => {
-      const p = Math.min((t - start) / 1400, 1);
+      const p = Math.min((t - start) / 800, 1);
       setN(Math.round(p * 100));
       if (p < 1) raf = requestAnimationFrame(tick);
       else done();
@@ -43,20 +43,14 @@ export default function Preloader() {
           role="status"
           aria-label="Loading"
           onClick={() => { sessionStorage.setItem("preloaded", "1"); setShow(false); }}
-          exit={{ y: "-100%" }}
-          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[200] flex cursor-pointer flex-col justify-between bg-ink p-8 md:p-12"
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4 }}
+          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-ink"
         >
-          <p className="t-label text-muted">CampShift / Loading</p>
-          <div className="flex items-end justify-between">
-            <p className="t-hero">
-              <span style={{ color: "var(--sri)" }}>Camp</span>
-              <span style={{ color: "var(--harish)" }}>Shift</span>
-            </p>
-            <p className="font-display text-6xl tabular-nums md:text-8xl">{n}</p>
+          <p className="text-lg font-semibold tracking-tight">CampShift</p>
+          <div className="mt-4 h-px w-40 bg-line">
+            <div className="h-px origin-left bg-text" style={{ transform: `scaleX(${n / 100})` }} />
           </div>
-          <div className="absolute inset-x-0 bottom-0 h-1 origin-left" style={{ transform: `scaleX(${n / 100})`, background: "var(--together)" }} />
-          <p className="t-label absolute right-8 top-8 text-muted md:right-12 md:top-12">Click to skip</p>
         </motion.div>
       )}
     </AnimatePresence>

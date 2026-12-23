@@ -2,46 +2,46 @@
 
 /* ───────── Design tokens (CSS variables) ───────── */
 :root {
-  --ink: #0b0b0e;
-  --surface: #14141a;
-  --surface-2: #1c1c24;
-  --line: #26262f;
-  --text: #f4f3ef;
-  --muted: #9a99a6;
+  --ink: #0a0a0b;
+  --surface: #111113;
+  --surface-2: #19191c;
+  --line: #232327;
+  --text: #ededef;
+  --muted: #92929b;
 
-  /* Developer accents */
-  --sri: #c6ff3d; /* electric lime */
-  --harish: #ff5a3c; /* hot coral */
-  --on-sri: #0b0b0e;
-  --on-harish: #0b0b0e;
-  --together: linear-gradient(115deg, var(--sri), #f4f3ef 50%, var(--harish));
+  /* Developer accents: quiet, used sparingly */
+  --sri: #92b4f4; /* steel blue */
+  --harish: #dcae85; /* sand */
+  --on-sri: #0a0a0b;
+  --on-harish: #0a0a0b;
+  --together: linear-gradient(115deg, var(--sri), var(--harish));
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --space: 8px;
 }
 
 [data-theme="light"] {
-  --ink: #f6f4ee;
+  --ink: #fafaf9;
   --surface: #ffffff;
-  --surface-2: #ecebe4;
-  --line: #d9d7cd;
-  --text: #0b0b0e;
-  --muted: #5d5c68;
-  --sri: #5f8a00; /* darkened lime for AA contrast on paper */
-  --harish: #d63a1d;
+  --surface-2: #f1f1ef;
+  --line: #e4e4e0;
+  --text: #111113;
+  --muted: #5f5f68;
+  --sri: #2c56b8;
+  --harish: #8f5524;
   --on-sri: #ffffff;
   --on-harish: #ffffff;
 }
 
 /* Accent swap: the delight toggle exchanges the two accents */
 [data-swap="true"] {
-  --sri: #ff5a3c;
-  --harish: #c6ff3d;
-  --together: linear-gradient(115deg, #ff5a3c, #f4f3ef 50%, #c6ff3d);
+  --sri: #dcae85;
+  --harish: #92b4f4;
+  --together: linear-gradient(115deg, #dcae85, #92b4f4);
 }
 [data-theme="light"][data-swap="true"] {
-  --sri: #d63a1d;
-  --harish: #5f8a00;
+  --sri: #8f5524;
+  --harish: #2c56b8;
 }
 
 @theme inline {
@@ -53,31 +53,30 @@
   --color-muted: var(--muted);
   --color-sri: var(--sri);
   --color-harish: var(--harish);
-  --font-display: var(--font-space-grotesk);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains);
-  --font-serif: var(--font-instrument);
+  --font-display: var(--font-geist);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ───────── Fluid type scale ───────── */
 .t-hero {
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 11vw, 11rem);
-  line-height: 0.92;
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  line-height: 1.02;
   letter-spacing: -0.045em;
   font-weight: 600;
 }
 .t-h2 {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-size: clamp(1.875rem, 3.4vw, 3rem);
   line-height: 1;
   letter-spacing: -0.035em;
   font-weight: 600;
 }
 .t-h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
   font-weight: 500;
@@ -138,24 +137,8 @@ body {
   }
 }
 .marquee {
-  animation: marquee 32s linear infinite;
-}
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(4%, -6%, 0) scale(1.15); }
+  animation: marquee 48s linear infinite;
 }
 
 html, body { overflow-x: clip; }
-html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [data-cursor] { cursor: none; }
 
-/* Film grain: subtle texture so large flat areas feel premium, not digital */
-body::after {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  z-index: 80;
-  pointer-events: none;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-}
-[data-theme="light"] body::after { opacity: 0.04; }

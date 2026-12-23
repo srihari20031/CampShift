@@ -49,7 +49,6 @@ export default function Footer() {
           </button>
         </div>
       </div>
-      <p aria-hidden className="select-none overflow-hidden whitespace-nowrap text-center font-display text-[17vw] font-bold uppercase leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_var(--muted)]">CampShift</p>
       <p className="border-t border-line py-6 text-center text-xs text-muted">
         © 2025 {site.name}
       </p>
