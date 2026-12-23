@@ -26,7 +26,7 @@ export default function ThemeToggle() {
   }, [theme, swap]);
 
   const btn =
-    "grid h-10 w-10 place-items-center rounded-full border border-line text-sm transition-colors hover:bg-surface-2";
+    "grid h-9 w-9 place-items-center rounded-full border border-line text-sm transition-colors hover:bg-surface-2";
   return (
     <div className="flex gap-2">
       <button

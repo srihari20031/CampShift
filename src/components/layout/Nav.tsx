@@ -1,10 +1,36 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { nav, site } from "@/content/site";
+import { usePathname } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { nav } from "@/content/site";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+
+// Sliding pill behind the hovered (or current) link. usePathname needs Suspense under cacheComponents.
+function Links() {
+  const path = usePathname();
+  const [hover, setHover] = useState<string | null>(null);
+  const active = hover ?? path;
+  return (
+    <div className="flex" onMouseLeave={() => setHover(null)}>
+      {nav.map((n) => (
+        <Link
+          key={n.href}
+          href={n.href}
+          onMouseEnter={() => setHover(n.href)}
+          aria-current={path === n.href ? "page" : undefined}
+          className="relative px-3.5 py-1.5 text-[13px]"
+        >
+          {active === n.href && (
+            <motion.span layoutId="navpill" className="absolute inset-0 rounded-full bg-surface-2" transition={{ type: "spring", stiffness: 450, damping: 36 }} />
+          )}
+          <span className="relative">{n.label}</span>
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export default function Nav() {
   const [hidden, setHidden] = useState(false);
@@ -23,31 +49,24 @@ export default function Nav() {
 
   return (
     <motion.header
-      animate={{ y: hidden ? "-100%" : 0 }}
+      animate={{ y: hidden ? "-150%" : 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/70 backdrop-blur-xl"
+      className="fixed inset-x-0 top-3 z-50 flex flex-col items-center px-3"
     >
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-6 md:px-12">
-        <Link href="/" className="shrink-0 font-display text-lg font-semibold tracking-tight">
+      <div className="flex h-13 w-full max-w-3xl items-center justify-between gap-2 rounded-full border border-line bg-ink/75 py-1.5 pl-5 pr-1.5 shadow-2xl shadow-black/30 backdrop-blur-xl">
+        <Link href="/" className="shrink-0 font-display text-base font-semibold tracking-tight">
           Camp<span style={{ color: "var(--sri)" }}>Shift</span>
           <span style={{ color: "var(--harish)" }}>.</span>
         </Link>
-        <nav aria-label="Primary" className="hidden gap-6 whitespace-nowrap xl:flex">
-          {nav.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              className="group relative text-sm text-muted transition-colors hover:text-text"
-            >
-              {n.label}
-              <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-text transition-transform duration-300 group-hover:scale-x-100" />
-            </Link>
-          ))}
+        <nav aria-label="Primary" className="hidden whitespace-nowrap md:block">
+          <Suspense fallback={null}>
+            <Links />
+          </Suspense>
         </nav>
-        <div className="flex items-center gap-2 md:gap-3">
+        <div className="flex items-center gap-1.5">
           <ThemeToggle />
           <button
-            className="grid h-10 w-10 place-items-center rounded-full border border-line xl:hidden"
+            className="grid h-9 w-9 place-items-center rounded-full border border-line text-sm md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen(!open)}
@@ -56,24 +75,30 @@ export default function Nav() {
           </button>
           <Link
             href="/contact"
-            className="hidden rounded-full px-5 py-2.5 text-sm font-medium text-[color:var(--on-sri)] sm:block"
+            className="hidden h-9 items-center rounded-full px-4 text-[13px] font-semibold text-[color:var(--on-sri)] sm:flex"
             style={{ background: "var(--sri)" }}
           >
             Let&apos;s talk
           </Link>
         </div>
       </div>
-      {open && (
-        <nav aria-label="Mobile" className="flex flex-col gap-2 border-t border-line bg-ink px-6 py-8 xl:hidden">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="t-h2 py-1">{n.label}</Link>
-          ))}
-          <Link href="/contact" onClick={() => setOpen(false)} className="mt-4 w-fit rounded-full px-6 py-3 font-medium text-[color:var(--on-sri)]" style={{ background: "var(--sri)" }}>
-            Let&apos;s talk
-          </Link>
-        </nav>
-      )}
-      <span className="sr-only">{site.name}</span>
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            aria-label="Mobile"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            className="mt-2 flex w-full flex-col rounded-3xl border border-line bg-ink p-6 md:hidden"
+          >
+            {[...nav].map((n) => (
+              <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="t-h3 py-2">
+                {n.label}
+              </Link>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }

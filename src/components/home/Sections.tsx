@@ -5,28 +5,40 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { process, results, services, site, stack, testimonials } from "@/content/site";
 import CountUp from "@/components/ui/CountUp";
-import Reveal from "@/components/ui/Reveal";
 
 export function Services() {
+  const [open, setOpen] = useState(0);
   return (
-    <section className="mx-auto max-w-[1440px] px-6 py-32 md:px-12">
-      <p className="t-label text-muted">Services</p>
-      <h2 className="t-h2 mt-4 max-w-3xl">What we do best.</h2>
-      <div className="mt-16 grid gap-4 md:grid-cols-4">
-        {services.map((s, i) => (
-          <Reveal key={s.title} delay={i * 0.08}>
-            <div className="group h-full rounded-3xl border border-line bg-surface p-7 transition-colors hover:bg-surface-2">
-              <div
-                aria-hidden
-                className="mb-12 h-10 w-10 rounded-xl transition-transform duration-500 group-hover:rotate-90"
-                style={{ background: i % 2 ? "var(--harish)" : "var(--sri)" }}
-              />
-              <h3 className="t-h3">{s.title}</h3>
-              <p className="t-body mt-3 text-muted">{s.text}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+    <section className="mx-auto max-w-[1440px] px-6 py-28 md:px-12">
+      <h2 className="t-h2">What we <em className="font-serif font-normal" style={{ color: "var(--harish)" }}>actually</em> do</h2>
+      <ul className="mt-12 border-t border-line">
+        {services.map((s, i) => {
+          const on = open === i;
+          return (
+            <li key={s.title} className="border-b border-line">
+              <button
+                onMouseEnter={() => setOpen(i)}
+                onFocus={() => setOpen(i)}
+                onClick={() => setOpen(i)}
+                aria-expanded={on}
+                className="relative block w-full overflow-hidden px-2 py-7 text-left md:px-6"
+              >
+                <span aria-hidden className="absolute inset-0 origin-bottom transition-transform duration-500" style={{ background: i % 2 ? "var(--harish)" : "var(--sri)", transform: on ? "scaleY(1)" : "scaleY(0)" }} />
+                <span className="relative flex items-center gap-6" style={{ color: on ? "var(--on-sri)" : undefined }}>
+                  <span className="t-label">0{i + 1}</span>
+                  <span className="flex-1">
+                    <span className="block font-display text-3xl font-semibold uppercase tracking-tight md:text-6xl">{s.title}</span>
+                    <span className="grid transition-all duration-500" style={{ gridTemplateRows: on ? "1fr" : "0fr" }}>
+                      <span className="overflow-hidden"><span className="t-body mt-3 block max-w-lg">{s.text}</span></span>
+                    </span>
+                  </span>
+                  <span aria-hidden className="text-3xl transition-transform duration-500" style={{ transform: on ? "rotate(45deg)" : "none" }}>↗</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
@@ -76,7 +88,7 @@ export function Results() {
 export function Testimonials() {
   const ref = useRef<HTMLDivElement>(null);
   return (
-    <section className="py-32">
+    <section className="py-24">
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         <p className="t-label text-muted">Kind words</p>
         <h2 className="t-h2 mt-4">What clients say.</h2>
@@ -99,7 +111,7 @@ export function Testimonials() {
 export function StackGrid() {
   const [tip, setTip] = useState<string | null>(null);
   return (
-    <section className="mx-auto max-w-[1440px] px-6 py-32 md:px-12">
+    <section className="mx-auto max-w-[1440px] px-6 py-24 md:px-12">
       <p className="t-label text-muted">Tech stack</p>
       <h2 className="t-h2 mt-4 max-w-3xl">Tools we trust.</h2>
       <div className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
@@ -125,7 +137,7 @@ export function CtaBand() {
   const [copied, setCopied] = useState(false);
   const [m, setM] = useState({ x: 0, y: 0 });
   return (
-    <section className="mx-auto max-w-[1440px] px-6 py-32 md:px-12">
+    <section className="mx-auto max-w-[1440px] px-6 py-24 md:px-12">
       <div className="rounded-[2rem] p-10 text-[color:var(--on-sri)] md:p-20" style={{ background: "var(--together)" }}>
         <h2 className="t-hero max-w-5xl">Have something worth building?</h2>
         <div className="mt-12 flex flex-wrap items-center gap-4">

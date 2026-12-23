@@ -1,15 +1,14 @@
 import Hero from "@/components/home/Hero";
 import DuoCards from "@/components/home/DuoCards";
 import WorkTracks from "@/components/home/WorkTracks";
-import Marquee from "@/components/ui/Marquee";
+import Band from "@/components/home/Band";
 import { Services, Process, Results, Testimonials, StackGrid, CtaBand } from "@/components/home/Sections";
-import { stack } from "@/content/site";
 
 export default function Home() {
   return (
     <main>
       <Hero />
-      <Marquee items={stack.map((s) => s[0])} />
+      <Band />
       <DuoCards />
       <WorkTracks />
       <Services />

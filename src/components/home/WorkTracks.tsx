@@ -18,7 +18,7 @@ function Head({ label, title, intro, color }: { label: string; title: string; in
 
 export default function WorkTracks() {
   return (
-    <section className="mx-auto max-w-[1440px] space-y-32 px-6 py-32 md:px-12">
+    <section className="mx-auto max-w-[1440px] space-y-28 px-6 py-24 md:px-12">
       <Reveal>
         <Head label="Track 01" title="Sri Hari's Projects" intro={developers.sri.bio} color="var(--sri)" />
         <div className="grid gap-4 md:grid-cols-5">
@@ -34,7 +34,7 @@ export default function WorkTracks() {
       <Reveal>
         <Head
           label="Track 03 / Flagship"
-          title="Built Together"
+          title="Built Together."
           intro="The work where both of us are in the room: one product, two sets of hands, and a clear record of who did what."
           color="var(--text)"
         />

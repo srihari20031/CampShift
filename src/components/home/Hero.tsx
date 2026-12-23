@@ -2,90 +2,104 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { site } from "@/content/site";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { developers, site } from "@/content/site";
+import { projects } from "@/content/projects";
+import ProjectCover from "@/components/work/ProjectCover";
 
-const words = ["Two", "developers.", "One", "studio."];
+const ease = [0.22, 1, 0.36, 1] as const;
+
+function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
+  return (
+    <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
+      <motion.span className="block" initial={{ y: "115%" }} animate={{ y: 0 }} transition={{ duration: 1, delay, ease }}>
+        {children}
+      </motion.span>
+    </span>
+  );
+}
+
+function Chip({ who, color, delay }: { who: keyof typeof developers; color: string; delay: number }) {
+  const d = developers[who];
+  return (
+    <motion.span
+      initial={{ scale: 0, rotate: -20 }}
+      animate={{ scale: 1, rotate: who === "sri" ? -6 : 6 }}
+      whileHover={{ rotate: 0, scale: 1.08 }}
+      transition={{ type: "spring", delay, stiffness: 220, damping: 16 }}
+      className="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-1.5 pr-4 align-middle font-sans text-sm tracking-normal"
+    >
+      {/* TODO: swap the initial for a photo */}
+      <span className="grid h-8 w-8 place-items-center rounded-full font-display font-bold" style={{ background: color, color: "var(--ink)" }}>
+        {d.short[0]}
+      </span>
+      {d.short}
+    </motion.span>
+  );
+}
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const mx = useMotionValue(0.5);
-  const my = useMotionValue(0.5);
-  const sx = useSpring(mx, { stiffness: 40, damping: 20 });
-  const sy = useSpring(my, { stiffness: 40, damping: 20 });
-  const x1 = useTransform(sx, [0, 1], ["-12%", "12%"]);
-  const y1 = useTransform(sy, [0, 1], ["-10%", "10%"]);
-  const x2 = useTransform(sx, [0, 1], ["12%", "-12%"]);
-  const y2 = useTransform(sy, [0, 1], ["10%", "-10%"]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
+  const reel = [...projects, ...projects.slice(0, 4)];
 
   return (
-    <section
-      ref={ref}
-      onMouseMove={(e) => {
-        const r = ref.current!.getBoundingClientRect();
-        mx.set((e.clientX - r.left) / r.width);
-        my.set((e.clientY - r.top) / r.height);
-      }}
-      className="relative flex min-h-[100svh] items-end overflow-hidden px-6 pb-20 pt-32 md:px-12"
-    >
-      {/* CSS gradient mesh: GPU-friendly, reacts to the mouse, works on low-power devices */}
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <motion.div
-          className="absolute -left-1/4 top-0 h-[70vmax] w-[70vmax] rounded-full opacity-60 blur-[100px]"
-          style={{ background: "var(--sri)", x: x1, y: y1, animation: "drift 14s ease-in-out infinite" }}
-        />
-        <motion.div
-          className="absolute -right-1/4 bottom-0 h-[60vmax] w-[60vmax] rounded-full opacity-55 blur-[100px]"
-          style={{ background: "var(--harish)", x: x2, y: y2, animation: "drift 18s ease-in-out infinite reverse" }}
-        />
-        <div className="absolute inset-0 bg-ink/40" />
+    <section ref={ref} className="relative overflow-hidden pt-32 md:pt-40">
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[80%]" style={{ background: "radial-gradient(60% 55% at 18% 0%, color-mix(in srgb, var(--sri) 22%, transparent), transparent), radial-gradient(55% 55% at 85% 10%, color-mix(in srgb, var(--harish) 22%, transparent), transparent)" }} />
+
+      <div className="mx-auto max-w-6xl px-5 text-center">
+        <span className="t-label inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-4 py-2 backdrop-blur">
+          <span className="h-2 w-2 animate-pulse rounded-full" style={{ background: "var(--sri)" }} />
+          Booking projects for 2027
+        </span>
+
+        <h1 className="mt-8 font-display text-[clamp(3rem,9vw,8.5rem)] font-bold uppercase leading-[0.92] tracking-[-0.04em]">
+          <Line delay={0.1}>Two developers</Line>
+          <Line delay={0.2}>
+            one{" "}
+            <span className="relative inline-block font-serif text-[1.12em] font-normal normal-case italic tracking-tight" style={{ color: "var(--sri)" }}>
+              obsessed
+              <svg aria-hidden viewBox="0 0 300 24" preserveAspectRatio="none" className="absolute -bottom-1 left-0 h-[0.22em] w-full">
+                <motion.path d="M4 18C70 4 190 2 296 12" fill="none" stroke="var(--harish)" strokeWidth="6" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.1, duration: 0.9, ease }} />
+              </svg>
+            </span>
+          </Line>
+          <Line delay={0.3}>studio</Line>
+        </h1>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Chip who="sri" color="var(--sri)" delay={0.9} />
+          <span className="font-serif text-2xl italic text-muted">&amp;</span>
+          <Chip who="harish" color="var(--harish)" delay={1} />
+        </div>
+        <p className="t-body mx-auto mt-6 max-w-xl text-muted">
+          We design and build fast, memorable web products. Solo craft, shared standards. {site.replyPromise}
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link href="/contact" className="group flex items-center gap-3 rounded-full py-2 pl-6 pr-2 font-semibold text-[color:var(--on-sri)]" style={{ background: "var(--sri)" }}>
+            {site.ctaPrimary}
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-text transition-transform duration-500 group-hover:rotate-45">↗</span>
+          </Link>
+          <Link href="/work" className="flex items-center rounded-full border border-line px-7 py-4 font-medium transition-colors hover:bg-surface-2">
+            {site.ctaSecondary}
+          </Link>
+        </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[1440px]">
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          <span className="t-label inline-flex items-center gap-2 rounded-full border border-line bg-ink/50 px-4 py-2 backdrop-blur">
-            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" style={{ background: "var(--sri)" }} /><span className="relative h-2 w-2 rounded-full" style={{ background: "var(--sri)" }} /></span>
-            Booking projects for 2026
-          </span>
-          <span className="t-label text-muted">{site.name} / Studio / Est. 2025</span>
-        </div>
-        <h1 className="t-hero" aria-label="Two developers. One studio.">
-          {words.map((w, i) => (
-            <span key={i} className="mr-[0.25em] -mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-bottom">
-              <motion.span
-                aria-hidden
-                className="inline-block"
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.1 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
-                style={{ color: i === 2 ? "var(--sri)" : i === 3 ? "var(--harish)" : undefined }}
-              >
-                {w}
-              </motion.span>
-            </span>
+      {/* Work reel: tilted covers that slide as you scroll */}
+      <div className="mt-20 -rotate-3 pb-20">
+        <motion.div style={{ x }} className="flex w-max gap-4 px-4">
+          {reel.map((p, i) => (
+            <Link key={i} href={`/work/${p.slug}`} data-cursor="View" tabIndex={i >= projects.length ? -1 : 0} className={`group relative h-52 w-72 shrink-0 overflow-hidden rounded-2xl border border-line bg-surface md:h-72 md:w-[26rem] ${i % 2 ? "translate-y-6" : ""}`}>
+              <ProjectCover title={p.title} owner={p.owner} slug={`${p.slug}-${i}`} />
+              <span className="absolute inset-x-4 bottom-4 flex items-center justify-between">
+                <span className="font-display text-xl font-semibold">{p.title}</span>
+                <span className="t-label text-muted">{p.year}</span>
+              </span>
+            </Link>
           ))}
-        </h1>
-        <div className="mt-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <p className="t-body max-w-lg text-muted">
-            Sri Hari Narayan V and Harish Suriya S design and build fast, memorable web products. Solo craft,
-            shared standards. {site.replyPromise}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/contact"
-              className="rounded-full px-7 py-4 font-medium text-[color:var(--on-sri)] transition-transform hover:-translate-y-0.5"
-              style={{ background: "var(--sri)" }}
-            >
-              {site.ctaPrimary}
-            </Link>
-            <Link
-              href="/work"
-              className="rounded-full border border-line px-7 py-4 font-medium transition-colors hover:bg-surface-2"
-            >
-              {site.ctaSecondary}
-            </Link>
-          </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
